@@ -74,7 +74,7 @@ class BattleDataGenerator:
         """Generate random battle configuration"""
         return {
             'terrain': random.choice(self.TERRAINS),
-            'basilisk_base_damage': random.randint(20, 40),
+            'basilisk_base_damage': random.randint(1, 10),
             'rage_multiplier': round(random.uniform(1.02, 1.10), 3),
             'battle_duration_limit': random.randint(30, 70)
         }
