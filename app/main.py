@@ -594,6 +594,7 @@ async def get_performance_analytics(
     """Get system performance analytics"""
     try:
         battle_repo = BattleRepository(db)
+        fighter_repo=FighterRepository(db)
         battle_analytics = await battle_repo.get_battle_analytics(days=days)
         
         # Calculate average response time
@@ -606,13 +607,17 @@ async def get_performance_analytics(
             select(func.count(User.id.distinct())).where(User.last_login >= cutoff)
         )
         active_users = result.scalar() or 0
+        fighter_count_result = await db.execute(select(func.count(Fighter.id)))
+        fighter_count = fighter_count_result.scalar() or 0
         
         return schemas.PerformanceAnalytics(
             total_battles=battle_analytics['total_battles'],
             victory_rate=battle_analytics['victory_rate'],
             avg_response_time_ms=avg_response_time,
             ml_model_accuracy=0.85 if ml_model.trained else 0.0,
-            active_users=active_users
+            active_users=active_users,
+            total_fighters=fighter_count,
+            avg_damage=battle_analytics['avg_damage']
         )
         
     except Exception as e:
