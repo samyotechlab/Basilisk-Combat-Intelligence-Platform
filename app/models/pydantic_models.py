@@ -198,7 +198,8 @@ class PerformanceAnalytics(BaseModel):
     avg_response_time_ms: float
     ml_model_accuracy: float
     active_users: int
-
+    total_fighters:int
+    avg_damage:float
 
 class FighterMetaAnalysis(BaseModel):
     top_fighters: List[Dict[str, Any]]
